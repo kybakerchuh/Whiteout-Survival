@@ -1,11 +1,21 @@
-<div align="center">
+# Whiteout Survival: Algebra 1 OST
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An arctic survival action game powered by real Ohio State Test (OST) Algebra 1 practice problems, 3D PBR characters & camp structures, and full offline/cloud mastery tracking.
 
-  <h1>Built with AI Studio</h2>
+## Run Locally
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Open `http://localhost:3000` in your browser.
 
-</div>
+## Publish on GitHub Pages
+
+1. Push this repository to GitHub (`main` or `master` branch).
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The included workflow builds `dist/` with relative asset paths (`base: './'`) and deploys automatically.
+
+> **Optional Google Sign-In on GitHub Pages:** The game runs and saves OST mastery locally in any browser without signing in. To also enable Google Sign-In & Cloud Leaderboard on your `*.github.io` URL, add `<your-username>.github.io` under **Firebase Console → Authentication → Settings → Authorized domains**.

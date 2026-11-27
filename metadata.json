@@ -1,0 +1,6 @@
+{
+  "name": "Whiteout Survival: Algebra 1 OST",
+  "description": "Arctic survival arcade review game embedding all Algebra 1 OST Playbook topics with vertical fractions, proper exponents, spinning axe combat, and camp upgrades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

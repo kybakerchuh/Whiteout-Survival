@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player profile storing high score, wave record, OST mastery, and cumulative stats.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "highScore": {
+          "type": "number",
+          "description": "Highest survival score achieved"
+        },
+        "highestWave": {
+          "type": "number",
+          "description": "Highest survival wave reached"
+        },
+        "bestKills": {
+          "type": "number",
+          "description": "Best single-run beast defeat count"
+        },
+        "ostCorrectTotal": {
+          "type": "number",
+          "description": "Total OST questions answered correctly"
+        },
+        "ostAnsweredTotal": {
+          "type": "number",
+          "description": "Total OST questions answered"
+        },
+        "masteredIds": {
+          "type": "array",
+          "description": "Bounded list of mastered OST question IDs (max 120)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "highScore",
+        "highestWave",
+        "bestKills",
+        "ostCorrectTotal",
+        "ostAnsweredTotal",
+        "masteredIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII high score entry for the Arctic Survivors leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "highScore": {
+          "type": "number",
+          "description": "Player best score"
+        },
+        "highestWave": {
+          "type": "number",
+          "description": "Player highest wave"
+        },
+        "ostCorrectTotal": {
+          "type": "number",
+          "description": "Total OST problems solved"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether entry is visible on the leaderboard"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "highScore",
+        "highestWave",
+        "ostCorrectTotal",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only personal survival & OST mastery profile."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard entries containing no PII."
+    }
+  }
+}
